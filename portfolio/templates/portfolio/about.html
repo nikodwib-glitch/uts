@@ -1,0 +1,6 @@
+{% extends 'portfolio/base.html' %}{% block title %}About — Niko Dwi Bekti{% endblock %}
+{% block content %}<section class="page wrap"><div class="section-label">01 / ABOUT ME</div><h1>About <span>me.</span></h1>
+<p class="lead">{{ profile.bio }}</p><div class="item"><h2>{{ profile.full_name }}</h2><p>{{ profile.role }} · {{ profile.major }}{% if profile.location %} · {{ profile.location }}{% endif %}</p>{% if profile.email %}<p>{{ profile.email }}</p>{% endif %}</div>
+<p>Saya memiliki ketertarikan pada dunia teknologi, pemrograman, dan pengembangan website. Saya terus belajar untuk mengembangkan kemampuan teknis, kreativitas, serta cara memecahkan masalah melalui teknologi.</p>
+{% if profile.instagram_url or profile.github_url %}<div class="actions">{% if profile.instagram_url %}<a class="under" href="{{ profile.instagram_url }}" target="_blank" rel="noopener">INSTAGRAM ↗</a>{% endif %}{% if profile.github_url %}<a class="under" href="{{ profile.github_url }}" target="_blank" rel="noopener">GITHUB ↗</a>{% endif %}</div>{% endif %}
+</section>{% endblock %}

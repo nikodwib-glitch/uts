@@ -1,0 +1,44 @@
+{% extends 'portfolio/base.html' %}{% block title %}Home — Niko Dwi Bekti{% endblock %}
+{% block content %}
+<section class="hero wrap" id="top">
+  <div class="hero-left">
+    <div class="eyebrow"><i></i> PORTFOLIO 2026 <span>INDONESIA</span></div>
+    <p class="hello">HALO, SAYA {{ profile.full_name|upper }}</p>
+    <h1>Building ideas<br>into <em>digital</em><br><span>experiences.</span></h1>
+    <div class="hero-foot"><p>{{ profile.bio }}</p><div class="actions">
+      <a class="btn" href="{% url 'projects' %}">EXPLORE MY WORK ↗</a><a class="down" href="#intro">↓</a>
+    </div></div>
+  </div>
+  <aside class="hero-right">
+    <div class="minihead"><span>01 — INTRODUCTION</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <div class="portrait">
+      <div class="grid"></div><div class="orbit"></div>
+      {% if profile.photo %}<img class="profile-photo" src="{{ profile.photo.url }}" alt="Foto {{ profile.full_name }}">
+      {% else %}<div class="monogram">N<span>.</span><small>YOUR PHOTO GOES HERE</small></div>{% endif %}
+      <div class="stamp">CREATIVE<br>MINDS<br>✳ 2026</div>
+    </div>
+    <div class="minihead caption"><span>{{ profile.major|upper }} STUDENT</span><span>OPEN TO LEARN</span></div>
+  </aside>
+</section>
+<div class="ticker">
+    <span>WEB DEVELOPMENT ✳ CREATIVE THINKING ✳ TECHNOLOGY ✳ CONTINUOUS LEARNING ✳</span>
+</div>
+<section class="intro wrap" id="intro">
+  <div class="section-label">01 / WHO I AM</div>
+  <div class="intro-grid"><h2>Curious mind.<br><span>Growing every day.</span></h2>
+    <div><h3>Every great digital experience starts with curiosity, learning, and the courage to build.</h3>
+      <p>{{ profile.bio }}</p><a class="under" href="{% url 'about' %}">MORE ABOUT ME ↗</a>
+    </div>
+  </div>
+  <div class="facts">
+    <div><small>CURRENT ROLE</small><b>{{ profile.role }}</b></div>
+    <div><small>FIELD OF STUDY</small><b>{{ profile.major }}</b></div>
+    <div><small>MAIN INTEREST</small><b>Web Development</b></div>
+  </div>
+</section>
+<section class="work"><div class="wrap">
+  <div class="section-label">02 / EXPLORE</div><h2>Explore my <em>universe.</em></h2>
+  <div class="cards"><a href="{% url 'projects' %}">01 / PROJECTS</a><a href="{% url 'skills' %}">02 / SKILLS</a><a href="{% url 'education' %}">03 / EDUCATION</a><a href="{% url 'experience' %}">04 / EXPERIENCE</a></div>
+</div></section>
+<section class="contact wrap"><h2>Have an idea?<br><span>Let's talk.</span></h2><a class="btn" href="{% url 'contact' %}">SAY HELLO ↗</a></section>
+{% endblock %}

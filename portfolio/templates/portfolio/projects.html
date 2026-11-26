@@ -1,0 +1,61 @@
+
+{% extends 'portfolio/base.html' %}
+{% block title %}Projects — Niko Dwi Bekti{% endblock %}
+
+{% block content %}
+<section class="page wrap">
+
+    <div class="section-label">03 / SELECTED WORK</div>
+
+    <h1>Featured <span>projects.</span></h1>
+    <p>Beberapa karya dan latihan pengembangan yang saya kerjakan.</p>
+
+    <div class="project-grid">
+        {% for item in items %}
+
+        <article class="item project-card">
+
+            <div class="project-body">
+                <div class="section-label">
+                    PROJECT / {{ forloop.counter|stringformat:"02d" }}
+                </div>
+
+                <h2>{{ item.title }}</h2>
+
+                <p>{{ item.description }}</p>
+
+                <div class="project-tech">
+                    <span>TECHNOLOGIES</span>
+                    <p>{{ item.technology }}</p>
+                </div>
+
+                {% if item.project_url %}
+                <a class="under"
+                   href="{{ item.project_url }}"
+                   target="_blank"
+                   rel="noopener">
+                    VIEW PROJECT ↗
+                </a>
+                {% endif %}
+            </div>
+
+            {% if item.image_url %}
+            <div class="project-image">
+                <img src="{{ item.image_url }}" alt="{{ item.title }}">
+            </div>
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <article class="item">
+            <h2>Projects coming soon</h2>
+            <p>Tambahkan proyek melalui dashboard admin.</p>
+        </article>
+
+        {% endfor %}
+    </div>
+
+</section>
+{% endblock %}

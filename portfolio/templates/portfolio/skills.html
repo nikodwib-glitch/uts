@@ -1,0 +1,34 @@
+
+{% extends 'portfolio/base.html' %}
+{% block title %}Skills — Niko Dwi Bekti{% endblock %}
+
+{% block content %}
+<section class="page wrap">
+    <div class="section-label">02 / WHAT I WORK WITH</div>
+
+    <h1>My <span>skills.</span></h1>
+    <p>Teknologi dan kemampuan yang sedang saya pelajari dan kembangkan.</p>
+
+    <div class="skill-grid">
+        {% for item in items %}
+        <article class="item skill-card">
+            <div class="skill-top">
+                <h2>{{ item.name }}</h2>
+                <span>{{ item.proficiency }}%</span>
+            </div>
+
+            <p>{{ item.category }}</p>
+
+            <div class="skill-track">
+                <i class="skill-fill" data-width="{{ item.proficiency }}"></i>
+            </div>
+        </article>
+        {% empty %}
+        <article class="item">
+            <h2>Skills coming soon</h2>
+            <p>Tambahkan keahlian melalui dashboard admin.</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

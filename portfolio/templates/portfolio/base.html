@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portofolio Niko Dwi Bekti, mahasiswa Informatika yang tertarik pada teknologi dan pengembangan website.">
+  <title>{% block title %}Niko Dwi Bekti — Portfolio{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/css/extra.css' %}">
+</head>
+<body>
+<header><nav class="nav wrap">
+  <a class="logo" href="{% url 'home' %}">N<span>/</span>DB<b>.</b></a>
+  <button class="menu" id="menu" aria-label="Buka menu">☰</button>
+  <div class="links" id="links">
+    <a href="{% url 'home' %}">Home</a><a href="{% url 'about' %}">About</a>
+    <a href="{% url 'education' %}">Education</a><a href="{% url 'skills' %}">Skills</a>
+    <a href="{% url 'projects' %}">Projects</a><a href="{% url 'experience' %}">Experience</a>
+    <a href="{% url 'contact' %}">Contact</a><a href="{% url 'dashboard' %}">Dashboard</a>
+  </div>
+  <a class="connect" href="{% url 'contact' %}">LET'S CONNECT ↗</a>
+</nav></header>
+{% if messages %}<div class="wrap messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap footer-top">
+  <a class="logo" href="{% url 'home' %}">N<span>/</span>DB<b>.</b></a>
+  <p>DESIGNED TO LEARN · BUILT TO GROW</p><a href="#top">BACK TO TOP ↑</a>
+</div><div class="wrap footer-bottom"><span>© {% now "Y" %} {{ profile.full_name|default:"Niko Dwi Bekti" }}</span><span>PERSONAL PORTFOLIO / INFORMATICS</span></div></footer>
+<script src="{% static 'portfolio/js/script.js' %}"></script>
+</body></html>

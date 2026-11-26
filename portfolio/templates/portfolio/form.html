@@ -1,0 +1,4 @@
+{% extends 'portfolio/base.html' %}{% block title %}{{ title }} — Dashboard{% endblock %}
+{% block content %}<section class="page wrap narrow"><div class="section-label">DASHBOARD / EDITOR</div><h1>{{ title }}<span>.</span></h1><form method="post" enctype="multipart/form-data" class="form">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">SIMPAN PERUBAHAN ↗</button></form>
+{% if back_kind %}<a class="under" href="{% url back_url back_kind %}">← KEMBALI</a>{% else %}<a class="under" href="{% url back_url %}">← KEMBALI</a>{% endif %}
+</section>{% endblock %}

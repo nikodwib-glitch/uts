@@ -1,0 +1,4 @@
+{% extends 'portfolio/base.html' %}{% block title %}Contact — Niko Dwi Bekti{% endblock %}
+{% block content %}<section class="page wrap"><div class="section-label">04 / GET IN TOUCH</div><h1>Let's <span>connect.</span></h1><p>Punya pertanyaan, ide, atau ingin berdiskusi? Kirim pesan melalui formulir berikut.</p>
+<form method="post" class="form">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">SEND MESSAGE ↗</button></form>
+</section>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'portfolio/base.html' %}{% block title %}Dashboard — Niko Portfolio{% endblock %}
+{% block content %}<section class="page wrap"><div class="dashhead"><div><div class="section-label">ADMIN CONTROL PANEL</div><h1>Dashboard<span>.</span></h1><p>Selamat datang, {{ request.user.username }}. Kelola konten website dari sini.</p></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn">LOGOUT ↗</button></form></div>
+<div class="dashgrid"><a href="{% url 'profile_edit' %}">EDIT PROFILE <b>↗</b><small>Informasi utama dan sosial media</small></a>
+{% for key,value in counts.items %}<a href="{% url 'manage' key %}">{{ key|title|upper }}<b>{{ value }}</b><small>Kelola data {{ key }}</small></a>{% endfor %}
+<a href="{% url 'contact' %}">CONTACT MESSAGES<b>{{ messages_count }}</b><small>Jumlah pesan masuk</small></a>
+<a href="/django-admin/">DJANGO ADMIN<b>↗</b><small>Panel administrasi bawaan</small></a></div></section>{% endblock %}

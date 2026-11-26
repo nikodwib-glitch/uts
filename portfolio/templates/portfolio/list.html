@@ -1,0 +1,7 @@
+{% extends 'portfolio/base.html' %}{% block title %}{{ title }} — Niko Dwi Bekti{% endblock %}
+{% block content %}<section class="page wrap"><div class="section-label">PORTFOLIO / {{ title|upper }}</div><h1>{{ title }}<span>.</span></h1><p>{{ subtitle }}</p>
+{% for item in items %}<article class="item"><h2>{% if kind == 'education' %}{{ item.institution }}{% elif kind == 'experience' %}{{ item.position }} — {{ item.organization }}{% elif kind == 'certificates' %}{{ item.title }}{% else %}{{ item }}{% endif %}</h2>
+<p>{% if kind == 'education' %}{{ item.degree }} · {{ item.start_year }} – {{ item.end_year|default:"Sekarang" }}{% elif kind == 'experience' %}{{ item.period }}{% elif kind == 'certificates' %}{{ item.issuer }} · {{ item.issue_date }}{% endif %}</p>
+<p>{{ item.description }}</p>{% if kind == 'certificates' and item.credential_url %}<a class="under" href="{{ item.credential_url }}" target="_blank" rel="noopener">VIEW CREDENTIAL ↗</a>{% endif %}</article>
+{% empty %}<div class="item"><h2>Data sedang disiapkan</h2><p>Informasi akan ditampilkan di sini setelah ditambahkan melalui dashboard admin.</p></div>{% endfor %}
+</section>{% endblock %}

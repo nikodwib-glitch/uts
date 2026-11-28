@@ -14,3 +14,12 @@ __pycache__/
 # System
 .DS_Store
 Thumbs.db
+# Local database and backup
+db.sqlite3
+portfolio_backup.json
+.env
+# Local database and backup
+db.sqlite3
+portfolio_backup.json
+portfolio_backup_utf8.json
+.env

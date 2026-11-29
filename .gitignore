@@ -7,6 +7,19 @@ __pycache__/
 
 # Django
 *.log
+db.sqlite3
+db.sqlite3-journal
+
+# Media Upload
+media/
+
+# Local Backup
+portfolio_backup/
+portfolio_backup.json
+portfolio_backup_utf8.json
+
+# Environment
+.env
 
 # Editor
 .vscode/
@@ -14,12 +27,3 @@ __pycache__/
 # System
 .DS_Store
 Thumbs.db
-# Local database and backup
-db.sqlite3
-portfolio_backup.json
-.env
-# Local database and backup
-db.sqlite3
-portfolio_backup.json
-portfolio_backup_utf8.json
-.env
